@@ -33,11 +33,11 @@
             lblCantidad = new Label();
             lblPrecioUnitario = new Label();
             cmbProducto = new ComboBox();
-            txtFecha = new TextBox();
             txtPrecioUnitario = new TextBox();
             btnRegistrar = new Button();
             btnLimpiar = new Button();
             nmcCantidad = new NumericUpDown();
+            dtpFecha = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)nmcCantidad).BeginInit();
             SuspendLayout();
             // 
@@ -80,60 +80,61 @@
             // cmbProducto
             // 
             cmbProducto.FormattingEnabled = true;
-            cmbProducto.Location = new Point(141, 87);
+            cmbProducto.Location = new Point(160, 92);
             cmbProducto.Name = "cmbProducto";
-            cmbProducto.Size = new Size(121, 23);
+            cmbProducto.Size = new Size(178, 23);
             cmbProducto.TabIndex = 4;
-            // 
-            // txtFecha
-            // 
-            txtFecha.Location = new Point(141, 44);
-            txtFecha.Name = "txtFecha";
-            txtFecha.Size = new Size(121, 23);
-            txtFecha.TabIndex = 5;
             // 
             // txtPrecioUnitario
             // 
-            txtPrecioUnitario.Location = new Point(141, 186);
+            txtPrecioUnitario.Location = new Point(160, 178);
             txtPrecioUnitario.Name = "txtPrecioUnitario";
-            txtPrecioUnitario.Size = new Size(121, 23);
+            txtPrecioUnitario.Size = new Size(179, 23);
             txtPrecioUnitario.TabIndex = 7;
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(360, 117);
+            btnRegistrar.Location = new Point(59, 254);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(75, 23);
+            btnRegistrar.Size = new Size(99, 23);
             btnRegistrar.TabIndex = 8;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(360, 186);
+            btnLimpiar.Location = new Point(240, 254);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(75, 23);
+            btnLimpiar.Size = new Size(99, 23);
             btnLimpiar.TabIndex = 9;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
             // 
             // nmcCantidad
             // 
-            nmcCantidad.Location = new Point(141, 140);
+            nmcCantidad.Location = new Point(160, 134);
             nmcCantidad.Name = "nmcCantidad";
-            nmcCantidad.Size = new Size(120, 23);
+            nmcCantidad.Size = new Size(178, 23);
             nmcCantidad.TabIndex = 10;
+            // 
+            // dtpFecha
+            // 
+            dtpFecha.Format = DateTimePickerFormat.Short;
+            dtpFecha.Location = new Point(160, 46);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(179, 23);
+            dtpFecha.TabIndex = 11;
             // 
             // frmRegistroVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(476, 259);
+            ClientSize = new Size(411, 349);
+            Controls.Add(dtpFecha);
             Controls.Add(nmcCantidad);
             Controls.Add(btnLimpiar);
             Controls.Add(btnRegistrar);
             Controls.Add(txtPrecioUnitario);
-            Controls.Add(txtFecha);
             Controls.Add(cmbProducto);
             Controls.Add(lblPrecioUnitario);
             Controls.Add(lblCantidad);
@@ -153,10 +154,10 @@
         private Label lblCantidad;
         private Label lblPrecioUnitario;
         private ComboBox cmbProducto;
-        private TextBox txtFecha;
         private TextBox txtPrecioUnitario;
         private Button btnRegistrar;
         private Button btnLimpiar;
         private NumericUpDown nmcCantidad;
+        private DateTimePicker dtpFecha;
     }
 }
