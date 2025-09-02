@@ -33,11 +33,12 @@
             lblCantidad = new Label();
             lblPrecioUnitario = new Label();
             cmbProducto = new ComboBox();
-            txtFecha = new TextBox();
-            txtPrecioUnitario = new TextBox();
             btnRegistrar = new Button();
             btnLimpiar = new Button();
             nmcCantidad = new NumericUpDown();
+            dtpFecha = new DateTimePicker();
+            txtPrecioUnitario = new MaskedTextBox();
+            lblResultado = new Label();
             ((System.ComponentModel.ISupportInitialize)nmcCantidad).BeginInit();
             SuspendLayout();
             // 
@@ -80,60 +81,78 @@
             // cmbProducto
             // 
             cmbProducto.FormattingEnabled = true;
+            cmbProducto.Items.AddRange(new object[] { "RAM", "GABINETE" });
             cmbProducto.Location = new Point(141, 87);
             cmbProducto.Name = "cmbProducto";
-            cmbProducto.Size = new Size(121, 23);
+            cmbProducto.Size = new Size(188, 23);
             cmbProducto.TabIndex = 4;
-            // 
-            // txtFecha
-            // 
-            txtFecha.Location = new Point(141, 44);
-            txtFecha.Name = "txtFecha";
-            txtFecha.Size = new Size(121, 23);
-            txtFecha.TabIndex = 5;
-            // 
-            // txtPrecioUnitario
-            // 
-            txtPrecioUnitario.Location = new Point(141, 186);
-            txtPrecioUnitario.Name = "txtPrecioUnitario";
-            txtPrecioUnitario.Size = new Size(121, 23);
-            txtPrecioUnitario.TabIndex = 7;
+            cmbProducto.SelectedIndexChanged += cmbProducto_SelectedIndexChanged;
+            cmbProducto.TextChanged += cmbProducto_TextChanged;
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(360, 117);
+            btnRegistrar.Location = new Point(45, 257);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(75, 23);
+            btnRegistrar.Size = new Size(126, 23);
             btnRegistrar.TabIndex = 8;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
+            btnRegistrar.Click += btnRegistrar_Click;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(360, 186);
+            btnLimpiar.Location = new Point(267, 257);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(75, 23);
+            btnLimpiar.Size = new Size(126, 23);
             btnLimpiar.TabIndex = 9;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
             // 
             // nmcCantidad
             // 
             nmcCantidad.Location = new Point(141, 140);
             nmcCantidad.Name = "nmcCantidad";
-            nmcCantidad.Size = new Size(120, 23);
+            nmcCantidad.Size = new Size(188, 23);
             nmcCantidad.TabIndex = 10;
+            nmcCantidad.KeyUp += nmcCantidad_KeyUp;
+            // 
+            // dtpFecha
+            // 
+            dtpFecha.Format = DateTimePickerFormat.Short;
+            dtpFecha.Location = new Point(141, 44);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(188, 23);
+            dtpFecha.TabIndex = 11;
+            dtpFecha.ValueChanged += dtpFecha_ValueChanged;
+            // 
+            // txtPrecioUnitario
+            // 
+            txtPrecioUnitario.Location = new Point(141, 183);
+            txtPrecioUnitario.Name = "txtPrecioUnitario";
+            txtPrecioUnitario.Size = new Size(188, 23);
+            txtPrecioUnitario.TabIndex = 12;
+            // 
+            // lblResultado
+            // 
+            lblResultado.AutoSize = true;
+            lblResultado.Location = new Point(111, 342);
+            lblResultado.Name = "lblResultado";
+            lblResultado.Size = new Size(222, 15);
+            lblResultado.TabIndex = 14;
+            lblResultado.Text = "-------------------------------------------";
             // 
             // frmRegistroVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(476, 259);
+            ClientSize = new Size(476, 440);
+            Controls.Add(lblResultado);
+            Controls.Add(txtPrecioUnitario);
+            Controls.Add(dtpFecha);
             Controls.Add(nmcCantidad);
             Controls.Add(btnLimpiar);
             Controls.Add(btnRegistrar);
-            Controls.Add(txtPrecioUnitario);
-            Controls.Add(txtFecha);
             Controls.Add(cmbProducto);
             Controls.Add(lblPrecioUnitario);
             Controls.Add(lblCantidad);
@@ -153,10 +172,11 @@
         private Label lblCantidad;
         private Label lblPrecioUnitario;
         private ComboBox cmbProducto;
-        private TextBox txtFecha;
-        private TextBox txtPrecioUnitario;
         private Button btnRegistrar;
         private Button btnLimpiar;
         private NumericUpDown nmcCantidad;
+        private DateTimePicker dtpFecha;
+        private MaskedTextBox txtPrecioUnitario;
+        private Label lblResultado;
     }
 }
